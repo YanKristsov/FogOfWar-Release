@@ -1,0 +1,54 @@
+FogOfWar 38.3 for Windows x64
+=============================
+
+Qt, PySide6 and Shiboken6 are used under GNU LGPL version 3.
+Copyright The Qt Company Ltd and other contributors.
+Keep LGPL-3.txt, GPL-3.txt, LICENSE.txt (Python), WebP-NOTICE.txt,
+UPSTREAM.txt, ../THIRD_PARTY_NOTICES and the ../licenses directory.
+
+Corresponding source for the separate libraries
+----------------------------------------------
+
+Download these complete, versioned source archives without an account or
+fee. Check the SHA-256 values in UPSTREAM.txt. They include build files,
+headers and the relevant third-party code. The distribution uses unmodified
+libraries selected from the Windows x64 wheels identified in UPSTREAM.txt.
+No application-specific patches were applied to the libraries.
+
+Qt Base 6.12.1 (Core, Gui, Widgets, Test and platform, ICO and style plugins)
+https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz
+
+Qt Image Formats 6.12.1 (WebP plugin, including libwebp)
+https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz
+
+Qt for Python 6.12.1 (both PySide6 and Shiboken6, including the generator)
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz
+
+The relevant build entry points are configure.bat and CMakeLists.txt in
+qtbase, CMakeLists.txt in qtimageformats, and setup.py, build_scripts/,
+sources/pyside6/ and sources/shiboken6/ in pyside-setup. For Windows
+release builds use an x64 MSVC 2022 toolchain, CMake and Ninja. Build Qt
+Base first, configure Qt Image Formats against that installation, then
+build Shiboken and PySide against the same Qt using libclang. See
+https://doc.qt.io/qt-6.12/windows-building.html
+https://doc.qt.io/qtforpython-6/building_from_source/windows.html
+
+Replacing libraries
+-------------------
+
+You may modify the libraries and reverse engineer the application to debug
+those modifications. You can use a modified, interface-compatible build.
+
+1. Close FogOfWar.exe. Work in a copy of the unpacked application folder.
+2. Replace runtime/PySide6 and runtime/shiboken6 with compatible Windows
+   x64 release builds for CPython 3.12. Keep matching Qt DLLs, .pyd files,
+   binding DLLs and platform, style and image format plugins together in
+   their original relative locations. Keep the Qt Test and Qt Base versions
+   matched. A replacement must provide every interface the application uses.
+3. Start FogOfWar.exe in the copy. Open Grid-test.png and import a WebP
+   from the sample pack to test the platform and image plugins. Restore
+   the original directories if the builds are incompatible.
+
+No launcher rebuild, signing key or changes to the system Python are
+needed. Package checksums are checked at packaging time only. The launcher
+loads runtime/python312.dll and starts ../app/main.py through that runtime.

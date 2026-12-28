@@ -1,0 +1,87 @@
+Туман войны 38.3 для Windows x64
+================================
+
+Лицензия MIT в файле LICENSE относится к коду приложения. Она не
+распространяется на логотип, иконку, пак «Таверна», другую графику
+и сторонние компоненты. Включение графики в поставку само по себе
+не предоставляет права на её самостоятельное распространение.
+
+Пути ниже приведены относительно папки с FogOfWar.exe. Полные уведомления
+в папках licenses и runtime составляют часть поставки. Сохраняйте их
+при передаче программы. В дереве исходников см. также windows/NOTICE.txt
+и windows/UPSTREAM.txt.
+
+Qt, PySide6 и Shiboken6
+-----------------------
+
+Программа использует динамические библиотеки Qt 6.12.1, PySide6 Essentials
+6.12.1 и Shiboken6 6.12.1 на условиях GNU Lesser General Public License
+version 3 (LGPL v3). Copyright The Qt Company Ltd and other contributors.
+Полные условия находятся в runtime/LGPL-3.txt и runtime/GPL-3.txt.
+
+В runtime/NOTICE.txt приведены прямые ссылки на соответствующие исходники
+и инструкции по замене. В runtime/UPSTREAM.txt указаны SHA-256 исходных
+архивов, встраиваемого Python и двух пакетов Windows x64 из PyPI.
+Разрешены изменение и замена этих библиотек совместимыми версиями,
+а также обратная разработка для отладки таких изменений.
+
+* Qt Base включает Qt Core, Gui, Widgets, Test, плагины qwindows,
+  qoffscreen, qmodernwindowsstyle и qico. Уведомления для встроенных
+  компонентов, включая FreeType (FTL), HarfBuzz (MIT), PCRE2 (BSD с
+  исключением), libpng, zlib, Unicode и MD4C, находятся в licenses/Qt.txt.
+  Portions of this software are copyright © 2026 The FreeType Project
+  (www.freetype.org). All rights reserved.
+* В Qt Image Formats используется qwebp с libwebp 1.6.0 (BSD-3-Clause).
+  См. runtime/WebP-NOTICE.txt для текста лицензии и патентного разрешения.
+* Для ShibokenHelpers.cmake (BSD-3-Clause) и заимствований из Python 3.7
+  в Shiboken см. licenses/QtForPython.txt. Метаданные исходных пакетов
+  .dist-info описывают полные пакеты. Перечень файлов, отобранных для
+  этой версии, находится в windows/runtime.sha256 в исходниках проекта.
+
+Python
+------
+
+CPython 3.12.10, Windows embeddable package (64-bit)
+https://www.python.org/downloads/release/python-31210/
+Copyright Python Software Foundation and contributors. PSF License v2.
+Текст лицензии и исторические условия входят в runtime/LICENSE.txt.
+В конфигурации python312._pth задан путь ..\app. Отдельные интерпретаторы
+python.exe, pythonw.exe и файл python.cat исключены. Исполняемые модули
+интерпретатора и стандартная библиотека поставляются без изменений.
+
+Файл runtime/LICENSE.txt содержит в том числе условия bzip2 1.0.8,
+libffi 3.4.4 и Apache License 2.0 для OpenSSL 3.0.16. Дополнительные
+уведомления для стандартной библиотеки, Expat (MIT), mpdecimal (BSD),
+HACL* (MIT), BLAKE2 (CC0), macholib, OpenSSL и zlib приведены
+в licenses/Python.txt. В поставку CPython также входят SQLite 3.49.1
+и код liblzma из XZ Utils 5.2.5, переданные в общественное достояние.
+https://www.sqlite.org/copyright.html
+https://tukaani.org/xz/
+
+Загрузчик и системные компоненты
+--------------------------------
+
+FogOfWar.exe собран с помощью Zig 0.13.0 для x86_64-windows-gnu.
+Уведомления для кода поддержки Zig (MIT) и MinGW-w64 (ZPL 2.1
+и отдельные условия) приведены в licenses/Launcher.txt.
+https://ziglang.org/download/#release-0.13.0
+
+Microsoft Visual C++ Runtime. Copyright Microsoft Corporation.
+К файлам Microsoft применяются отдельные условия Microsoft Distributable
+Code. Условия для сборки Python см. также в runtime/LICENSE.txt.
+
+* runtime/ — vcruntime140.dll и vcruntime140_1.dll из CPython.
+* runtime/PySide6/ и runtime/shiboken6/ — concrt140.dll, msvcp140.dll,
+  msvcp140_1.dll, msvcp140_2.dll, msvcp140_codecvt_ids.dll,
+  vcruntime140.dll и vcruntime140_1.dll.
+* runtime/shiboken6/ — дополнительно vcamp140.dll, vccorlib140.dll
+  и vcomp140.dll.
+
+Право на дальнейшее распространение этих файлов определяется условиями
+Microsoft. MIT и LGPL не предоставляют такого разрешения для файлов
+Microsoft. Перечень и условия распространения опубликованы по адресам
+https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170
+
+Интерфейс использует системные шрифты. На тестовой сетке Grid-test.png
+подписи DejaVu Sans сохранены как пиксели. Файлы шрифтов в ZIP отсутствуют.
