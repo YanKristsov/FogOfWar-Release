@@ -66,22 +66,14 @@ FogOfWar.exe собран с помощью Zig 0.13.0 для x86_64-windows-gnu
 и отдельные условия) приведены в licenses/Launcher.txt.
 https://ziglang.org/download/#release-0.13.0
 
-Microsoft Visual C++ Runtime. Copyright Microsoft Corporation.
-К файлам Microsoft применяются отдельные условия Microsoft Distributable
-Code. Условия для сборки Python см. также в runtime/LICENSE.txt.
-
-* runtime/ — vcruntime140.dll и vcruntime140_1.dll из CPython.
-* runtime/PySide6/ и runtime/shiboken6/ — concrt140.dll, msvcp140.dll,
-  msvcp140_1.dll, msvcp140_2.dll, msvcp140_codecvt_ids.dll,
-  vcruntime140.dll и vcruntime140_1.dll.
-* runtime/shiboken6/ — дополнительно vcamp140.dll, vccorlib140.dll
-  и vcomp140.dll.
-
-Право на дальнейшее распространение этих файлов определяется условиями
-Microsoft. MIT и LGPL не предоставляют такого разрешения для файлов
-Microsoft. Перечень и условия распространения опубликованы по адресам
-https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
-https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170
+Microsoft Visual C++ Redistributable v14 (x64) — внешняя зависимость.
+Copyright Microsoft Corporation. Библиотеки Microsoft и установщик
+в эту сборку не входят. Применяются условия Microsoft. Для CPython,
+Qt и их зависимостей нужны vcruntime140.dll, vcruntime140_1.dll,
+msvcp140.dll, msvcp140_1.dll и msvcp140_2.dll из системной установки
+пакета x64. Метаданные полных пакетов .dist-info/RECORD и лицензия
+CPython могут упоминать исключённые файлы. Страница загрузки Microsoft
+https://learn.microsoft.com/ru-ru/cpp/windows/latest-supported-vc-redist?view=msvc-170
 
 Интерфейс использует системные шрифты. На тестовой сетке Grid-test.png
 подписи DejaVu Sans сохранены как пиксели. Файлы шрифтов в ZIP отсутствуют.
